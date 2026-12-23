@@ -1,0 +1,4 @@
+# dsh-session-delete bundle patch
+- insert:
+    - id: dsh-session-delete
+      name: dsh-session-delete

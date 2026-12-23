@@ -1,0 +1,37 @@
+{
+  "name": "dsh-session-delete",
+  "version": "1.0.0",
+  "description": "Permanently delete individual DeepSeek Harness sessions from the left sidebar.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wenzhengliu552-spec/dsh-session-delete.git"
+  },
+  "homepage": "https://github.com/wenzhengliu552-spec/dsh-session-delete#readme",
+  "bugs": {
+    "url": "https://github.com/wenzhengliu552-spec/dsh-session-delete/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "scripts": {
+    "test": "node test/session-delete.test.mjs && node test/client-delete.test.cjs"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
